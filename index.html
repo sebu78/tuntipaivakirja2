@@ -1,0 +1,24 @@
+# tuntipaivakirja2
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel-esimerkki</title>
+</head>
+<body>
+    <h1>Tervetuloa Verceliin!</h1>
+    <p>Oikea aika:</p>
+    <p id="aika"></p>
+    <button onclick="haeAika()">Hae aika</button>
+
+    <script>
+        async function haeAika() {
+            // Tässä kutsumme serverless-funktiotamme
+            const vastaus = await fetch('/api/aika');
+            const data = await vastaus.json();
+            document.getElementById('aika').innerText = data.kellonaika;
+        }
+    </script>
+</body>
+</html>
